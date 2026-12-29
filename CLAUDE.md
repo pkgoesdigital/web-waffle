@@ -65,6 +65,7 @@ src/data/music.json         → About page "What I've been listening to" player
 | `/api/viz` | `src/app/api/viz/route.ts` | Returns JSON from `src/data/viz/<dataset>.json`; 1-hour `unstable_cache` |
 | `/api/guestbook` | `src/app/api/guestbook/route.ts` | GET approved entries / POST submissions (Neon Postgres); `force-dynamic`, no-store |
 | `/api/guestbook/challenge` | `src/app/api/guestbook/challenge/route.ts` | Issues single-use proof-of-work challenges for guestbook submissions |
+| `/api/guestbook/pending` | `src/app/api/guestbook/pending/route.ts` | Public count of entries awaiting moderation, capped at "10+", never their content; read by Claude's daily check |
 
 ### Components
 

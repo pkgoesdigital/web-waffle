@@ -8,6 +8,7 @@ jest.mock('@neondatabase/serverless', () => ({
 
 import {
   consumeChallenge,
+  countPending,
   getApprovedEntries,
   hashIp,
   isGuestbookConfigured,
@@ -129,6 +130,15 @@ describe('consumeChallenge', () => {
   it('returns null when the challenge was already spent', async () => {
     mockSql.mockResolvedValue([])
     expect(await consumeChallenge('01234567-89ab-4cde-8f01-23456789abcd')).toBeNull()
+  })
+})
+
+describe('countPending', () => {
+  it('returns the count and passes the limit as a parameter', async () => {
+    mockSql.mockResolvedValue([{ count: 4 }])
+    expect(await countPending(11)).toBe(4)
+    expect(mockSql.mock.calls[0][0].join('?')).toContain("status = 'pending'")
+    expect(mockSql.mock.calls[0].slice(1)).toEqual([11])
   })
 })
 

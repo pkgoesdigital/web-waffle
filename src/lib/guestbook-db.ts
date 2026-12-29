@@ -132,6 +132,17 @@ export async function countRecentTotal(minutes: number): Promise<number> {
   return rows[0]?.count ?? 0
 }
 
+/** Counts entries awaiting moderation, stopping at `limit`. */
+export async function countPending(limit: number): Promise<number> {
+  const sql = getSql()
+  const rows = (await sql`
+    SELECT count(*)::int AS count FROM (
+      SELECT 1 FROM guestbook_entries WHERE status = 'pending' LIMIT ${limit}
+    ) AS waiting
+  `) as { count: number }[]
+  return rows[0].count
+}
+
 export async function insertPendingEntry(entry: {
   name: string
   message: string
