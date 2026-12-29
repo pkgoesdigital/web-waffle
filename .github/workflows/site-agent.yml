@@ -1,0 +1,122 @@
+name: Site Agent
+
+# Merges at most one Dependabot PR a day, then checks the live site.
+# Rules: src/lib/automerge-policy.ts. To stop one PR, add the "hold" label.
+# To stop everything, disable this workflow in the Actions tab.
+
+on:
+  schedule:
+    - cron: '23 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report and test, but do not merge
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: site-agent
+
+jobs:
+  pick:
+    name: Pick a PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    outputs:
+      pr: ${{ steps.pick.outputs.pr }}
+      head: ${{ steps.pick.outputs.head }}
+      base: ${{ steps.pick.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - id: pick
+        run: node scripts/automerge.ts pick
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  # Runs the PR's packages, so it gets no write access and no shared cache.
+  verify:
+    name: Test merged result
+    needs: pick
+    if: needs.pick.outputs.pr != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.pick.outputs.base }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Merge the PR locally
+        run: |
+          git config user.name site-agent
+          git config user.email site-agent@users.noreply.github.com
+          git fetch origin "$HEAD"
+          git merge --no-edit "$HEAD"
+        env:
+          HEAD: ${{ needs.pick.outputs.head }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:ci
+      - run: npm run build
+
+  merge:
+    name: Merge
+    needs: [pick, verify]
+    if: inputs.dry_run != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    outputs:
+      sha: ${{ steps.merge.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - id: merge
+        run: node scripts/automerge.ts merge "$PR" "$HEAD" "$BASE"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR: ${{ needs.pick.outputs.pr }}
+          HEAD: ${{ needs.pick.outputs.head }}
+          BASE: ${{ needs.pick.outputs.base }}
+
+  site-check:
+    name: Check live site
+    needs: merge
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node scripts/site-check.ts $MERGED_SHA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MERGED_SHA: ${{ needs.merge.outputs.sha }}
