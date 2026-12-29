@@ -200,6 +200,16 @@ prefixes injected vars with the resource name, e.g.
   tagged template (parameterized).
 - The Contact page section has anchor `#guestbook` (linked from the footer).
 
+## Site agent
+
+Upkeep is split so that merging follows fixed rules, not an AI judgment call:
+
+- **`site-agent.yml`** (daily) merges at most one eligible Dependabot PR, then checks the live site and opens or closes the "Site check failed" issue.
+  - **Merges:** patch updates, dev-only minor updates; 7+ days old unless they fix a known vulnerability; CI green; only `package.json` and `package-lock.json` touched.
+  - **Waits for Paula:** everything else. The run summary gives the reason for each PR.
+  - **To stop it:** add the `hold` label to a PR, or disable the workflow in the Actions tab.
+- **Claude's scheduled check** (daily) reads errors, deployments, alerts and commits, and opens PRs for fixes. On Mondays it adds a summary and may open one content draft PR. Content is never auto-merged.
+
 ## Branching & Git Rules
 
 These rules are non-negotiable and apply to every session.
@@ -208,6 +218,7 @@ These rules are non-negotiable and apply to every session.
 - All work happens on a `claude/<short-description>` feature branch.
 - Never commit to, push to, or rebase onto `master` as a destination.
 - The only way changes land on `master` is via a PR that the user reviews and merges themselves.
+- **One exception, and it isn't Claude:** `.github/workflows/site-agent.yml` may merge Dependabot PRs that pass the rules in `src/lib/automerge-policy.ts`. Claude never merges a PR, never triggers that workflow with `dry_run` off, and never loosens those rules without explicit consent in the chat.
 - **Explicit written consent** in the chat is required before taking any action that would modify `master`. If in doubt, stop and ask.
 
 ### Keep the working branch current
