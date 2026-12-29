@@ -209,6 +209,7 @@ These rules are non-negotiable and apply to every session.
 - Never commit to, push to, or rebase onto `master` as a destination.
 - The only way changes land on `master` is via a PR that the user reviews and merges themselves.
 - **Explicit written consent** in the chat is required before taking any action that would modify `master`. If in doubt, stop and ask.
+- **One standing exception:** the scheduled CPW website updater may merge its own `claude/cpw-update-*` PRs when every merge condition in `.claude/skills/cpw-site-update/SKILL.md` holds. It covers only `src/content/events/` and `src/content/newsletters/`. Changes to that skill, its content test or this file are never auto-merged.
 
 ### Keep the working branch current
 Before starting any new task, rebase the feature branch onto the latest `master` to minimise drift and keep conflicts small:
@@ -238,7 +239,7 @@ If a rebase produces conflicts that aren't trivially resolvable, stop and surfac
 ### PR as the merge gate
 - Open a PR from the `claude/*` branch targeting `master` when a unit of work is complete.
 - Include a concise summary and a test plan checklist in the PR body.
-- Never merge the PR — leave that action to the user.
+- Never merge the PR — leave that action to the user. The only exception is the CPW website updater described above.
 
 ### Worktree cleanup
 After the user confirms a PR has been merged:
