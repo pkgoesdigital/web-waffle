@@ -208,7 +208,8 @@ Upkeep is split so that merging follows fixed rules, not an AI judgment call:
   - **Merges:** patch updates, dev-only minor updates; 7+ days old unless they fix a known vulnerability; CI green; only `package.json` and `package-lock.json` touched.
   - **Waits for Paula:** everything else. The run summary gives the reason for each PR.
   - **To stop it:** add the `hold` label to a PR, or disable the workflow in the Actions tab.
-- **Claude's scheduled check** (daily) reads errors, deployments, alerts and commits, and opens PRs for fixes. On Mondays it adds a summary and may open one content draft PR. Content is never auto-merged.
+- **Claude's scheduled check** (daily) reads errors, deployments, alerts and commits, and opens PRs for fixes. On Mondays it adds a summary and may open one non-CPW content draft PR. It never merges anything and leaves CPW content alone.
+- **The CPW website updater** (daily) publishes events and newsletters, and may merge its own PRs under the standing exception below. All other content waits for Paula.
 
 ## Branching & Git Rules
 
