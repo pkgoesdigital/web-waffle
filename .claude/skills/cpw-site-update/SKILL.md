@@ -33,11 +33,11 @@ Never edit a newsletter that is already published.
 
 ### Event frontmatter
 
-Use the next unused integer `id`. Omit `time` or `location` when the source doesn't give it, and never guess. Use `tentative` when the source is not definite about the date or no time has been announced.
+For `id`, use the highest existing event id plus one. Ids are not in date order, so check every file. Omit `time` or `location` when the source doesn't give it, and never guess. Use `tentative` when the source is not definite about the date or no time has been announced.
 
 ```yaml
 ---
-id: "31"
+id: "<highest id + 1>"
 title: "Event Title"
 slug: "2027-01-20-event-title"
 date: "2027-01-20"
