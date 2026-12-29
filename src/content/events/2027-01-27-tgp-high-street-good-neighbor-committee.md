@@ -1,5 +1,5 @@
 ---
-id: "32"
+id: "39"
 title: "TGP – High Street Good Neighbor Committee (GNC)"
 slug: "2027-01-27-tgp-high-street-good-neighbor-committee"
 date: "2027-01-27"
