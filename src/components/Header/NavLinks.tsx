@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle'
 import { portfolioSections } from '@/data/portfolio-sections'
-import { getVisibleServices } from '@/data/services'
+import { getVisibleServices, SERVICES_URL } from '@/data/services'
 import styles from './Header.module.css'
 
 type NavChild = { href: string; label: string }
@@ -15,10 +15,10 @@ const links: NavLink[] = [
   { href: '/writing', label: 'Writing' },
   { href: '/about', label: 'About' },
   {
-    href: '/services',
+    href: SERVICES_URL,
     label: 'Services',
     children: getVisibleServices().map((s) => ({
-      href: `/services/${s.slug}`,
+      href: `${SERVICES_URL}/${s.slug}`,
       label: s.title,
     })),
   },
