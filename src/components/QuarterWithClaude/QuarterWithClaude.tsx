@@ -23,6 +23,7 @@ import MomentCards from './MomentCards'
 import CalendarHeatmap from './CalendarHeatmap'
 import TallyGrid from './TallyGrid'
 import TopToolsBars from './TopToolsBars'
+import { SERVICES_URL } from '@/data/services'
 
 type Props = {
   dataset: string
@@ -161,19 +162,19 @@ export default function QuarterWithClaude({
       <section className={styles.cta}>
         <h2 className={styles.ctaHeading}>{prose.cta.heading}</h2>
         <div className={styles.services}>
-          <a className={styles.service} href="/services/ai-starter-pack">
+          <a className={styles.service} href={`${SERVICES_URL}/ai-starter-pack`}>
             <div className={styles.serviceMeta}>01 · 3–4 weeks</div>
             <div className={styles.serviceName}>AI Starter Pack</div>
             <p className={styles.serviceHook}>From “we should use AI” to a real plan.</p>
             <span className={styles.serviceCta}>Learn more →</span>
           </a>
-          <a className={styles.service} href="/services/ai-build-partner">
+          <a className={styles.service} href={`${SERVICES_URL}/ai-build-partner`}>
             <div className={styles.serviceMeta}>02 · 6–12 weeks</div>
             <div className={styles.serviceName}>AI Build Partner</div>
             <p className={styles.serviceHook}>Plan in hand. I’ll build it with you.</p>
             <span className={styles.serviceCta}>Learn more →</span>
           </a>
-          <a className={styles.service} href="/services/ai-overseer">
+          <a className={styles.service} href={`${SERVICES_URL}/ai-overseer`}>
             <div className={styles.serviceMeta}>03 · Retainer</div>
             <div className={styles.serviceName}>AI Overseer</div>
             <p className={styles.serviceHook}>Deployed already. Keep it from drifting.</p>

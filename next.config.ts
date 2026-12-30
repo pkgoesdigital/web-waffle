@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { SERVICES_URL } from './src/data/services'
 
 const securityHeaders = [
   // Prevent MIME-type sniffing
@@ -31,6 +32,12 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: '/services', destination: SERVICES_URL, permanent: true },
+      { source: '/services/:path*', destination: `${SERVICES_URL}/:path*`, permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

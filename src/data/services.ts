@@ -9,6 +9,9 @@
  *      pick it up automatically (sorted by `order`, filtered by `visible`).
  */
 
+/** Services moved to the Rabbitbrush Studio site; next.config.ts redirects /services here. */
+export const SERVICES_URL = 'https://www.rabbitbrush.io/services'
+
 export type ServiceStage = 'pre-adoption' | 'in-flight' | 'post-adoption'
 
 export type ServiceCTA = {
